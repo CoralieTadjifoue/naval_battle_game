@@ -46,7 +46,40 @@
 			<artifactId>jackson-databind-nullable</artifactId>
 			<version>0.2.4</version>
 		</dependency>
+
+		<dependency>
+			<groupId>org.openapitools</groupId>
+			<artifactId>openapi-generator-maven-plugin</artifactId>
+			<version>6.6.0</version>
+		</dependency>
+
 	</dependencies>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.openapitools</groupId>
+				<artifactId>openapi-generator-maven-plugin</artifactId>
+				<version>6.6.0</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<inputSpec>${project.basedir}/battleships.yaml</inputSpec>
+					<generatorName>java</generatorName>
+					<output>${project.build.directory}/generated-sources</output>
+					<apiPackage>fr.esiea.battleships.api</apiPackage>
+					<modelPackage>fr.esiea.battleships.model</modelPackage>
+					<invokerPackage>fr.esiea.battleships.invoker</invokerPackage>
+
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
 
 
 

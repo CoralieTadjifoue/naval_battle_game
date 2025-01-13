@@ -3,7 +3,7 @@ info:
   title: Naval Battle Game API - Nouns Variant
   version: 1.0.0
 servers:
-  - url: http://localhost:8080/api
+  - url: http://localhost:8081/api
 
 paths:
   /games:
