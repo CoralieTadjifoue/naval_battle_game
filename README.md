@@ -36,6 +36,9 @@ git push origin [team-name-branch]
 ```
 Replace `[team-name-branch]` with the name of your branch.
 
+## Team Members
+Coralie Tadjifoue
+
 ## Final Steps
 Once you have pushed your changes, create a merge request on GitLab to merge your team's branch into the main branch. Ensure your merge request is titled with your team name for easy identification.
 
