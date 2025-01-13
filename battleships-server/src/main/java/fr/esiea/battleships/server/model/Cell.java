@@ -13,6 +13,7 @@ public class Cell {
         this.ship = null;
     }
 
+
     public int getRow() {
         return row;
     }

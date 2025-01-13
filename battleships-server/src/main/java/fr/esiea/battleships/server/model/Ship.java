@@ -16,13 +16,13 @@ public class Ship {
         this.isSunk = false;
     }
 
-    public void placeShip(int startRow, int startCol, boolean isVertical) {
+    public void placeShip(int startRow, int startCol, boolean isVertical, Board board) {
         for (int i = 0; i < size; i++) {
-            if (isVertical) {
-                positions.add(new Cell(startRow + i, startCol));
-            } else {
-                positions.add(new Cell(startRow, startCol + i));
-            }
+            int row = isVertical ? startRow + i : startRow;
+            int col = isVertical ? startCol : startCol + i;
+            Cell cell = board.getCell(row, col);
+            cell.setShip(this);
+            positions.add(cell);
         }
     }
 

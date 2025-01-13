@@ -20,6 +20,10 @@ public class Board {
         return grid[row][col];
     }
 
+    public boolean isCellOccupied(int row, int col) {
+        return grid[row][col].getShip() != null;
+    }
+
 
     public Cell[][] getGrid() {
         return grid;
