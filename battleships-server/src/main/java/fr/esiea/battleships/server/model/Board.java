@@ -25,7 +25,7 @@ public class Board {
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
                 Cell cell = new Cell(i, j);
-                cell.setBoard(this); // Set the board reference for each cell
+                cell.setBoard(this);
                 grid.add(cell);
             }
         }

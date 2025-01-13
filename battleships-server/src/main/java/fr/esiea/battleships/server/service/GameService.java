@@ -24,14 +24,14 @@ public class GameService {
         String gameId = clientName + "-" + gameNumber;
         Game game = new Game(gameId);
 
-        // Initialize ships and set the game reference
+        // Initialize ships
         List<Ship> ships = game.getShips();
         for (Ship ship : ships) {
-            ship.setGame(game); // Ensure each ship references the game
+            ship.setGame(game);
         }
 
-        game.placeShips(); // Place ships on the board
-        gameRepository.save(game); // Save the game (cascading will save the ships)
+        game.placeShips();
+        gameRepository.save(game);
 
         logger.info("New game created with ID: {}", gameId);
         logger.info("Game saved to database: {}", gameRepository.findById(gameId).isPresent());
@@ -56,7 +56,7 @@ public class GameService {
         String consequence = game.fireAtTarget(target);
         boolean shipLeft = game.areShipsLeft();
 
-        gameRepository.save(game); // Save the updated game state
+        gameRepository.save(game);
 
         logger.info("Fired at {}: consequence={}, shipLeft={}", target, consequence, shipLeft);
 

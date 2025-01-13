@@ -59,7 +59,7 @@ public class Ship {
         isSunk = positions.stream().allMatch(Cell::isHit);
     }
 
-    // Getters and Setters
+
     public Long getId() {
         return id;
     }
