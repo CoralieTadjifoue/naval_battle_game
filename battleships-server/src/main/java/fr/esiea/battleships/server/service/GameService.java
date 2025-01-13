@@ -4,25 +4,37 @@ import fr.esiea.battleships.server.model.CreateGameResponse;
 import fr.esiea.battleships.server.model.FireResponse;
 import fr.esiea.battleships.server.model.FireResponseResult;
 import fr.esiea.battleships.server.model.Game;
+import fr.esiea.battleships.server.model.Ship;
+import fr.esiea.battleships.server.repository.GameRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 @Service
 public class GameService {
-
-    private final Map<String, Game> games = new HashMap<>();
     private static final Logger logger = LoggerFactory.getLogger(GameService.class);
+
+    @Autowired
+    private GameRepository gameRepository;
 
     public CreateGameResponse createGame(String clientName, int gameNumber) {
         String gameId = clientName + "-" + gameNumber;
         Game game = new Game(gameId);
-        games.put(gameId, game);
+
+        // Initialize ships and set the game reference
+        List<Ship> ships = game.getShips();
+        for (Ship ship : ships) {
+            ship.setGame(game); // Ensure each ship references the game
+        }
+
+        game.placeShips(); // Place ships on the board
+        gameRepository.save(game); // Save the game (cascading will save the ships)
 
         logger.info("New game created with ID: {}", gameId);
+        logger.info("Game saved to database: {}", gameRepository.findById(gameId).isPresent());
 
         CreateGameResponse response = new CreateGameResponse();
         response.setGameId(gameId);
@@ -31,18 +43,42 @@ public class GameService {
     }
 
     public FireResponse fireAtTarget(String gameId, String target) {
-        Game game = games.get(gameId);
-        if (game == null) {
-            throw new IllegalArgumentException("Game not found");
-        }
+        logger.info("Attempting to fire at target in game with ID: {}", gameId);
+
+        Game game = gameRepository.findById(gameId)
+                .orElseThrow(() -> {
+                    logger.error("Game not found with ID: {}", gameId);
+                    return new IllegalArgumentException("Game not found");
+                });
+
+        logger.info("Game found: {}", game);
 
         String consequence = game.fireAtTarget(target);
         boolean shipLeft = game.areShipsLeft();
 
+        gameRepository.save(game); // Save the updated game state
+
         logger.info("Fired at {}: consequence={}, shipLeft={}", target, consequence, shipLeft);
 
         FireResponseResult result = new FireResponseResult();
-        result.setConsequence(FireResponseResult.ConsequenceEnum.valueOf(consequence));
+
+
+        FireResponseResult.ConsequenceEnum consequenceEnum;
+        switch (consequence) {
+            case "miss":
+                consequenceEnum = FireResponseResult.ConsequenceEnum.MISS;
+                break;
+            case "hit":
+                consequenceEnum = FireResponseResult.ConsequenceEnum.HIT;
+                break;
+            case "sunk":
+                consequenceEnum = FireResponseResult.ConsequenceEnum.SUNK;
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid consequence: " + consequence);
+        }
+
+        result.setConsequence(consequenceEnum);
         result.setShipLeft(shipLeft);
 
         FireResponse response = new FireResponse();
@@ -52,6 +88,7 @@ public class GameService {
     }
 
     public void stopGame(String gameId) {
-        games.remove(gameId);
+        gameRepository.deleteById(gameId);
+        logger.info("Game stopped and removed from database: {}", gameId);
     }
 }

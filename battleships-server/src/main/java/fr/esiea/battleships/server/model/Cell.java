@@ -1,18 +1,41 @@
 package fr.esiea.battleships.server.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Cell {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "cell_row")
     private int row;
     private int column;
     private boolean isHit;
+
+    @ManyToOne
+    @JoinColumn(name = "ship_id")
     private Ship ship;
+
+    @ManyToOne
+    @JoinColumn(name = "board_id")
+    private Board board;
+
+    public Cell() {}
 
     public Cell(int row, int column) {
         this.row = row;
         this.column = column;
         this.isHit = false;
-        this.ship = null;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public int getRow() {
         return row;
@@ -46,5 +69,11 @@ public class Cell {
         this.ship = ship;
     }
 
-    
+    public Board getBoard() {
+        return board;
+    }
+
+    public void setBoard(Board board) {
+        this.board = board;
+    }
 }
