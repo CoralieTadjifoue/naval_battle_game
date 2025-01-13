@@ -1,0 +1,7 @@
+package fr.esiea.battleships.client;
+
+public class Client {
+    public static void main(String[] args) {
+        System.out.println("Hello world! I'm client.");
+    }
+}

@@ -1,0 +1,161 @@
+openapi: 3.0.0
+info:
+  title: Naval Battle Game API - Nouns Variant
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api
+
+paths:
+  /games:
+    post:
+      operationId: createGame
+      summary: Create a new game
+      description: Starts a new naval battle game session.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGameRequest'
+      responses:
+        '201':
+          description: Game created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateGameResponse'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /games/{gameId}:
+    patch:
+      operationId: fireAtTarget
+      summary: Fire at a target cell
+      description: Fires at a specified target cell in the game.
+      parameters:
+        - name: gameId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FireRequest'
+      responses:
+        '200':
+          description: Target cell fired upon successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FireResponse'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Game not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      operationId: stopGame
+      summary: Stop the game
+      description: Stops and finalizes the specified game.
+      parameters:
+        - name: gameId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Game stopped successfully (no content).
+        '404':
+          description: Game not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    CreateGameRequest:
+      type: object
+      properties:
+        clientName:
+          type: string
+        gameNumber:
+          type: integer
+
+    CreateGameResponse:
+      type: object
+      properties:
+        gameId:
+          type: string
+        message:
+          type: string
+
+    FireRequest:
+      type: object
+      description: Request schema for firing at a specific target cell in the game.
+      properties:
+        target:
+          type: string
+          description: The target cell to fire at (e.g., "A5").
+
+    FireResponse:
+      type: object
+      description: Response schema for the result of a fire action in the game.
+      properties:
+        message:
+          type: string
+        result:
+          type: object
+          description: Action-specific result data.
+          properties:
+            consequence:
+              type: string
+              enum:
+                - miss
+                - hit
+                - sunk
+            shipLeft:
+              type: boolean
+              description: Indicates if there are ships left after the shot.
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
