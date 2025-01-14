@@ -3,6 +3,9 @@ package fr.esiea.battleships.client;
 import fr.esiea.battleships.client.model.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
@@ -32,7 +35,6 @@ public class GameClient {
         String gameId = createGameResponse.getGameId();
         logger.info("Game created with ID: {}", gameId);
 
-
         int shotsFired = 0;
         boolean gameRunning = true;
 
@@ -42,12 +44,15 @@ public class GameClient {
                 FireRequest fireRequest = new FireRequest();
                 fireRequest.setTarget(target);
 
-                FireResponse fireResponse = restTemplate.patchForObject(
+
+                ResponseEntity<FireResponse> response = restTemplate.exchange(
                         SERVER_URL + "/games/" + gameId,
-                        fireRequest,
+                        HttpMethod.PUT,
+                        new HttpEntity<>(fireRequest),
                         FireResponse.class
                 );
 
+                FireResponse fireResponse = response.getBody();
                 shotsFired++;
                 logger.info("Server response: {}", fireResponse.getMessage());
 
@@ -66,6 +71,7 @@ public class GameClient {
             }
         }
 
+
         try {
             restTemplate.delete(SERVER_URL + "/games/" + gameId);
             logger.info("Game stopped. Total shots fired: {}", shotsFired);
@@ -75,8 +81,8 @@ public class GameClient {
     }
 
     private String generateTarget() {
-        char row = (char) ('A' + (int) (Math.random() * 10));
-        int col = (int) (Math.random() * 10) + 1;
+        char row = (char) ('A' + (int) (Math.random() * 10));  // Random row (A-J)
+        int col = (int) (Math.random() * 10) + 1;  // Random column (1-10)
         return "" + row + col;
     }
 }

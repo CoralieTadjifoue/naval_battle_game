@@ -22,6 +22,12 @@
             <artifactId>httpclient5</artifactId>
             <version>5.4.1</version>
         </dependency>
+        <dependency>
+            <groupId>fr.esiea</groupId>
+            <artifactId>battleships-server</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
 
     </dependencies>
 
