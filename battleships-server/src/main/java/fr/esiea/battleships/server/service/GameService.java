@@ -10,6 +10,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.slf4j.MDC;
+
 
 import java.util.List;
 
@@ -22,7 +24,7 @@ public class GameService {
 
     public CreateGameResponse createGame(String clientName, int gameNumber) {
         String gameId = clientName + "-" + gameNumber;
-        Game game = new Game(gameId);
+        Game game = new Game(gameId, clientName);
 
         List<Ship> ships = game.getShips();
         for (Ship ship : ships) {
@@ -34,6 +36,8 @@ public class GameService {
 
         logger.info("New game created with ID: {}", gameId);
         logger.info("Game saved to database: {}", gameRepository.findById(gameId).isPresent());
+
+        MDC.clear();
 
         CreateGameResponse response = new CreateGameResponse();
         response.setGameId(gameId);
@@ -91,5 +95,9 @@ public class GameService {
     public void stopGame(String gameId) {
         gameRepository.deleteById(gameId);
         logger.info("Game stopped and removed from database: {}", gameId);
+    }
+
+    public Game getGameById(String gameId) {
+        return gameRepository.findById(gameId).orElse(null);
     }
 }

@@ -22,6 +22,10 @@ public class Game {
     private Board board;
 
     private boolean isGameOver;
+    private int hits = 0;
+    private int misses = 0;
+    private int sunkShips = 0;
+    private String playerName;
 
     public Game() {
         this.ships = new ArrayList<>();
@@ -29,9 +33,10 @@ public class Game {
         this.isGameOver = false;
     }
 
-    public Game(String gameId) {
+    public Game(String gameId, String playerName) {
         this();
         this.gameId = gameId;
+        this.playerName = playerName;
         this.ships = initializeShips();
 
         for (Ship ship : ships) {
@@ -98,15 +103,17 @@ public class Game {
             if (ship.isAtPosition(row, col)) {
                 ship.hit();
                 if (ship.isSunk()) {
+                    incrementSunkShips();
                     if (!areShipsLeft()) {
                         isGameOver = true;
                     }
                     return "sunk";
                 }
+                incrementHits();
                 return "hit";
             }
         }
-
+        incrementMisses();
         return "miss";
     }
 
@@ -114,7 +121,38 @@ public class Game {
         return ships.stream().anyMatch(ship -> !ship.isSunk());
     }
 
-    // Getters and Setters
+
+    public void incrementHits() {
+        hits++;
+    }
+
+    public void incrementMisses() {
+        misses++;
+    }
+
+    public void incrementSunkShips() {
+        sunkShips++;
+    }
+
+    public int calculateScore() {
+        int score = 0;
+        score += hits * 10;       // +10 points per hit
+        score -= misses * 5;      // -5 points per miss
+        score += sunkShips * 50;  // +50 points per sunk ship
+        return score;
+    }
+
+    public Score getScore(String playerName) {
+        Score score = new Score();
+        score.setGameId(this.gameId);
+        score.setPlayerName(playerName);
+        score.setScore(calculateScore());
+        score.setHits(hits);
+        score.setMisses(misses);
+        score.setSunkShips(sunkShips);
+        return score;
+    }
+
     public String getGameId() {
         return gameId;
     }
@@ -146,4 +184,13 @@ public class Game {
     public void setGameOver(boolean gameOver) {
         isGameOver = gameOver;
     }
+
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
+    }
+
 }

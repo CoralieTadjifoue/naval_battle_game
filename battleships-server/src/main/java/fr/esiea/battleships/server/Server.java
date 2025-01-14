@@ -1,5 +1,6 @@
 package fr.esiea.battleships.server;
 
+import fr.esiea.battleships.util.LogDirectoryCreator;
 import org.springframework.boot.SpringApplication;
 
 

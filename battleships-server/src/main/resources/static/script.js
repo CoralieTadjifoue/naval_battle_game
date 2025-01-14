@@ -30,7 +30,7 @@ function initializeBoard() {
 async function fireAtTarget(target) {
     try {
         const response = await fetch(`/api/games/${gameId}`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
             },

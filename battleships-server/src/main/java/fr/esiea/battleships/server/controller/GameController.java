@@ -24,7 +24,7 @@ public class GameController {
         return ResponseEntity.status(201).body(response);
     }
 
-    @PatchMapping("/{gameId}")
+    @PutMapping("/{gameId}")
     public ResponseEntity<?> fireAtTarget(@PathVariable String gameId, @RequestBody FireRequest request) {
         try {
             logger.info("Firing at target in game with ID: {}", gameId);
