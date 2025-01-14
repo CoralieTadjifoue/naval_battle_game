@@ -10,8 +10,21 @@
     </parent>
 
     <artifactId>battleships-server</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
     <build>
+        <finalName>battleship-server</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

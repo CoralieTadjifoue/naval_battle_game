@@ -24,7 +24,6 @@ public class GameService {
         String gameId = clientName + "-" + gameNumber;
         Game game = new Game(gameId);
 
-        // Initialize ships
         List<Ship> ships = game.getShips();
         for (Ship ship : ships) {
             ship.setGame(game);
@@ -55,10 +54,11 @@ public class GameService {
 
         String consequence = game.fireAtTarget(target);
         boolean shipLeft = game.areShipsLeft();
+        int sunkCount = (int) game.getShips().stream().filter(Ship::isSunk).count();
 
         gameRepository.save(game);
 
-        logger.info("Fired at {}: consequence={}, shipLeft={}", target, consequence, shipLeft);
+        logger.info("Fired at {}: consequence={}, shipLeft={}, sunkCount={}", target, consequence, shipLeft, sunkCount);
 
         FireResponseResult result = new FireResponseResult();
 
@@ -81,8 +81,9 @@ public class GameService {
         result.setConsequence(consequenceEnum);
         result.setShipLeft(shipLeft);
 
+
         FireResponse response = new FireResponse();
-        response.setMessage("Fired at " + target);
+        response.setMessage("Fired at " + target + "|sunkCount:" + sunkCount);
         response.setResult(result);
         return response;
     }

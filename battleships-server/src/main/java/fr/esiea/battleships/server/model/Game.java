@@ -34,12 +34,11 @@ public class Game {
         this.gameId = gameId;
         this.ships = initializeShips();
 
-        // Set the game reference for each ship
         for (Ship ship : ships) {
             ship.setGame(this);
         }
 
-        this.placeShips(); // Place ships on the board
+        this.placeShips();
     }
 
     private List<Ship> initializeShips() {
@@ -48,7 +47,13 @@ public class Game {
         List<Ship> ships = new ArrayList<>();
         ships.add(new Ship("Aircraft Carrier", 4, this));
         ships.add(new Ship("Cruiser", 3, this));
+        ships.add(new Ship("Cruiser", 3, this));
         ships.add(new Ship("Destroyer", 2, this));
+        ships.add(new Ship("Destroyer", 2, this));
+        ships.add(new Ship("Destroyer", 2, this));
+        ships.add(new Ship("Torpedo Boat", 1, this));
+        ships.add(new Ship("Torpedo Boat", 1, this));
+        ships.add(new Ship("Torpedo Boat", 1, this));
         ships.add(new Ship("Torpedo Boat", 1, this));
 
         logger.info("Ships initialized: {}", ships);
@@ -63,10 +68,17 @@ public class Game {
 
         logger.info("Placing ships on the board for game: {}", gameId);
 
-        ships.get(0).placeShip(0, 0, true, board); // Aircraft Carrier (vertical)
-        ships.get(1).placeShip(2, 2, false, board); // Cruiser (horizontal)
-        ships.get(2).placeShip(4, 4, true, board); // Destroyer (vertical)
-        ships.get(3).placeShip(6, 6, false, board); // Torpedo Boat (horizontal)
+
+        ships.get(0).placeShip(0, 0, true, board);
+        ships.get(1).placeShip(2, 2, false, board);
+        ships.get(2).placeShip(4, 5, true, board);
+        ships.get(3).placeShip(6, 0, false, board);
+        ships.get(4).placeShip(8, 3, true, board);
+        ships.get(5).placeShip(1, 7, false, board);
+        ships.get(6).placeShip(3, 9, false, board);
+        ships.get(7).placeShip(5, 1, false, board);
+        ships.get(8).placeShip(7, 6, false, board);
+        ships.get(9).placeShip(9, 8, false, board);
 
         logger.info("Ships placed on the board for game: {}", gameId);
     }
