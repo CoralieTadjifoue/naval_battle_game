@@ -12,25 +12,8 @@
         </encoder>
     </appender>
 
-
-    <appender name="CLIENT_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_DIR}/client.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_DIR}/client.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <maxHistory>30</maxHistory>
-        </rollingPolicy>
-        <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss} - %msg%n</pattern>
-        </encoder>
-    </appender>
-
     <logger name="fr.esiea.battleships.server" level="INFO" additivity="false">
         <appender-ref ref="SERVER_FILE" />
-    </logger>
-
-
-    <logger name="fr.esiea.battleships.client" level="INFO" additivity="false">
-        <appender-ref ref="CLIENT_FILE" />
     </logger>
 
     <root level="INFO">
