@@ -105,30 +105,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  /game-ui:
-    get:
-      operationId: getGameUI
-      summary: Get the game UI
-      description: Returns the HTML page for the game UI.
-      responses:
-        '200':
-          description: Game UI HTML page.
-          content:
-            text/html:
-              schema:
-                type: string
-        '404':
-          description: Game not found.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Internal server error.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
 
   /games/{gameId}/score:
       get:
