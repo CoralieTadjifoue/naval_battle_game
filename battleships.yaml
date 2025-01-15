@@ -38,7 +38,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
   /games/{gameId}:
-    patch:
+    put:
       operationId: fireAtTarget
       summary: Fire at a target cell
       description: Fires at a specified target cell in the game.
@@ -105,6 +105,61 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /game-ui:
+    get:
+      operationId: getGameUI
+      summary: Get the game UI
+      description: Returns the HTML page for the game UI.
+      responses:
+        '200':
+          description: Game UI HTML page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Game not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /games/{gameId}/score:
+      get:
+        operationId: getScore
+        summary: Get the player's score
+        description: Calculates and retrieves the player's score based on their performance in the game.
+        parameters:
+          - name: gameId
+            in: path
+            required: true
+            schema:
+              type: string
+        responses:
+          '200':
+            description: Player's score retrieved successfully.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ScoreResponse'
+          '404':
+            description: Game not found.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ErrorResponse'
+          '500':
+            description: Internal server error.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ErrorResponse'
 
 components:
   schemas:
@@ -152,6 +207,27 @@ components:
               type: boolean
               description: Indicates if there are ships left after the shot.
 
+    ScoreResponse:
+      type: object
+      description: Response schema for the player's score.
+      properties:
+        gameId:
+          type: string
+        playerName:
+          type: string
+        score:
+          type: integer
+          description: The player's score.
+        misses:
+          type: integer
+          description: The number of missed shots.
+        hits:
+          type: integer
+          description: The number of successful hits.
+        sunkShips:
+          type: integer
+          description: The number of ships sunk.
+
     ErrorResponse:
       type: object
       properties:
@@ -159,3 +235,5 @@ components:
           type: string
         message:
           type: string
+
+

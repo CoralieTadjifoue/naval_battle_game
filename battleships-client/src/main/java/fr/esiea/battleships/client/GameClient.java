@@ -83,7 +83,6 @@ public class GameClient {
             }
         }
 
-
         try {
             restTemplate.delete(SERVER_URL + "/games/" + gameId);
             logger.info("Game stopped. Total shots fired: {}", shotsFired);
@@ -93,7 +92,7 @@ public class GameClient {
     }
 
 
-    private String generateTarget() {
+    String generateTarget() {
         if (lastHit != null) {
             String target = getAdjacentTarget(lastHit);
             if (target != null) {
@@ -105,7 +104,7 @@ public class GameClient {
     }
 
 
-    private String getAdjacentTarget(String lastHit) {
+    String getAdjacentTarget(String lastHit) {
         char row = lastHit.charAt(0);
         int col = Integer.parseInt(lastHit.substring(1));
 
@@ -128,7 +127,7 @@ public class GameClient {
     }
 
 
-    private String getGridBasedTarget() {
+    String getGridBasedTarget() {
         for (char row = 'A'; row <= 'J'; row++) {
             for (int col = 1; col <= 10; col++) {
                 String target = "" + row + col;
@@ -142,7 +141,7 @@ public class GameClient {
     }
 
 
-    private String getRandomTarget() {
+    String getRandomTarget() {
         char row;
         int col;
         String target;
@@ -157,7 +156,7 @@ public class GameClient {
     }
 
 
-    private boolean isValidTarget(String target) {
+    boolean isValidTarget(String target) {
         if (target.length() < 2) {
             return false;
         }
